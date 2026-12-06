@@ -116,3 +116,13 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('documents', 'documents', false, 10485760, array['application/pdf', 'image/png', 'image/jpeg'])
 on conflict (id) do nothing;
 -- No storage policies on purpose: nobody can open a file directly. The backend hands out 60-second signed links.
+-- Give the backend service_role permission to access Harbor tables
+GRANT USAGE ON SCHEMA public TO service_role;
+
+GRANT ALL PRIVILEGES ON TABLE
+  public.profiles,
+  public.families,
+  public.members,
+  public.documents,
+  public.notifications
+TO service_role;
